@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Brain Buzzer Quiz Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    #quiz-box {
+      background: white;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .btn {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    #score {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="quiz-box">
+  <h1>Brain Buzzer Quiz Game</h1>
+  <p id="question">Click Start to Play</p>
+  <div id="answers"></div>
+  <button class="btn" id="start-btn">Start Game</button>
+  <p id="score"></p>
+</div>
+
+<script>
+  const questions = [
+    {q: "Capital of Japan?", options: ["Tokyo", "Beijing", "Seoul", "Bangkok"], answer: "Tokyo"},
+    {q: "Largest planet?", options: ["Earth", "Jupiter", "Saturn", "Mars"], answer: "Jupiter"},
+    {q: "Chemical symbol for Gold?", options: ["Ag", "Au", "Gd", "Pt"], answer: "Au"},
+    {q: "Planet called Red Planet?", options: ["Mars", "Venus", "Mercury", "Jupiter"], answer: "Mars"},
+    {q: "Author of Harry Potter?", options: ["J.K. Rowling", "Enid Blyton", "Stephen King", "Dan Brown"], answer: "J.K. Rowling"}
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const startBtn = document.getElementById("start-btn");
+  const scoreEl = document.getElementById("score");
+
+  startBtn.addEventListener("click", startGame);
+
+  function startGame() {
+    score = 0;
+    currentQuestion = 0;
+    startBtn.style.display = "none";
+    scoreEl.textContent = "";
+    showQuestion();
+  }
+
+  function showQuestion() {
+    let q = questions[currentQuestion];
+    questionEl.textContent = q.q;
+    answersEl.innerHTML = "";
+    q.options.forEach(option => {
+      let btn = document.createElement("button");
+      btn.textContent = option;
+      btn.classList.add("btn");
+      btn.onclick = () => checkAnswer(option);
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected) {
+    if (selected === questions[currentQuestion].answer) {
+      score++;
+    }
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      endGame();
+    }
+  }
+
+  function endGame() {
+    questionEl.textContent = "Game Over!";
+    answersEl.innerHTML = "";
+    scoreEl.textContent = `Your Score: ${score} / ${questions.length}`;
+    startBtn.textContent = "Play Again";
+    startBtn.style.display = "inline-block";
+  }
+</script>
+
+</body>
+</html>
